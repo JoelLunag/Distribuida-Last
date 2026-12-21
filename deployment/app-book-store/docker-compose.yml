@@ -44,7 +44,7 @@ services:
       - "8080:80"
 
   authors:
-    image: app-authors
+    image: joellunag/app-authors:latest
     depends_on:
       books-db-store:
         condition: service_healthy
@@ -57,13 +57,13 @@ services:
       QUARKUS_HTTP_PORT: 8080
       CONSUL_HOST: consul
       CONSUL_PORT: 8500
-    deploy:
-      replicas: 1
-    #ports:
-     # - "8081:8080"
+    #deploy:
+    #  replicas: 1
+    ports:
+      - "7071:8080"
 
   books:
-    image: app-books
+    image: joellunag/app-books:latest
     depends_on:
       books-db-store:
         condition: service_healthy
@@ -76,10 +76,10 @@ services:
       QUARKUS_HTTP_PORT: 8080
       CONSUL_HOST: consul
       CONSUL_PORT: 8500
-    deploy:
-      replicas: 1
-    #ports:
-     # - "7070:8080"
+    #deploy:
+    #  replicas: 1
+    ports:
+      - "7070:8080"
   #  adminer:
   #    image: adminer
   #    restart: always
